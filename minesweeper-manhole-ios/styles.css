@@ -1,0 +1,1596 @@
+/* ==========================================================================
+   MINESWEEPER & MANHOLE — iOS & iPadOS Standalone Web App Styles
+   ========================================================================== */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Google Minesweeper palette */
+  --g-header: #4a752c;
+  --g-header-dark: #3b5f22;
+  --g-grass-a: #aad751;
+  --g-grass-b: #a2d149;
+  --g-grass-hover: #bfe17d;
+  --g-dirt-a: #e5c29f;
+  --g-dirt-b: #d7b899;
+  --g-edge: #87af3a;
+
+  /* Classic Windows Minesweeper palette */
+  --c-bg: #c0c0c0;
+  --c-light: #ffffff;
+  --c-dark: #808080;
+  --c-darker: #404040;
+  --c-winbar-1: #0055e5;
+  --c-winbar-2: #2484ff;
+
+  /* Nintendo Game & Watch Manhole Gold palette */
+  --gw-maroon: #682115;
+  --gw-maroon-dark: #45140c;
+  --gw-gold-1: #e4dcc8;
+  --gw-gold-2: #c9be9e;
+  --gw-gold-3: #b0a37e;
+  --gw-lcd-bg: #9cb2a1;
+  --gw-btn-red: #c91d56;
+  --gw-btn-red-dark: #8d103a;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #171c19;
+  color: #f4f7f2;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   STARTING MENU — Minesweeper LEFT | Manhole RIGHT
+   ========================================================================== */
+
+#screen-menu {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(162, 209, 73, 0.16), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(214, 198, 158, 0.16), transparent 50%),
+    linear-gradient(160deg, #151b17 0%, #1c221f 55%, #191614 100%);
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.menu-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px 8px;
+  gap: 10px;
+}
+
+.menu-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.menu-brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #aad751 0%, #c91d56 100%);
+  box-shadow: 0 0 12px rgba(170, 215, 81, 0.6);
+  flex-shrink: 0;
+}
+
+.menu-brand h1 {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f3f7ee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.icon-pill-btn:active {
+  transform: scale(0.94);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Split container: ALWAYS Left = Minesweeper, Right = Manhole */
+.menu-split {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 2.2vw, 24px);
+  padding: clamp(8px, 2vw, 24px);
+  min-height: 0;
+  align-items: stretch;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.game-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(10px, 1.8vw, 20px);
+  border-radius: clamp(18px, 2.5vw, 28px);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  text-align: left;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(.22, .9, .35, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  min-width: 0;
+  min-height: 0;
+}
+
+.game-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.game-card:active {
+  transform: scale(0.975);
+}
+
+.card-minesweeper {
+  background: linear-gradient(165deg, #4b782c 0%, #31511c 58%, #223813 100%);
+}
+
+.card-manhole {
+  background: linear-gradient(165deg, #7c2b1c 0%, #521a10 58%, #34100a 100%);
+}
+
+.card-visual {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: clamp(8px, 1.4vw, 16px);
+  width: 100%;
+}
+
+/* Minesweeper preview miniature */
+.visual-minesweeper {
+  background: #4a752c;
+  border-radius: clamp(12px, 1.6vw, 18px);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  max-height: 360px;
+  width: 100%;
+  aspect-ratio: 5 / 4.6;
+  flex: 0 1 auto;
+}
+
+.ms-preview-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(5px, 1vw, 10px) clamp(8px, 1.4vw, 14px);
+  background: #4a752c;
+  font-size: clamp(0.68rem, 1.5vw, 0.95rem);
+  font-weight: 700;
+  color: #fff;
+}
+
+.ms-pill {
+  background: #fff;
+  color: #222;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.ms-preview-grid {
+  width: 100%;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  aspect-ratio: 5 / 4;
+}
+
+.p-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: clamp(0.95rem, 2.5vw, 1.75rem);
+}
+
+.p-cell.grass-a { background: var(--g-grass-a); }
+.p-cell.grass-b { background: var(--g-grass-b); }
+.p-cell.dirt-a { background: var(--g-dirt-a); }
+.p-cell.dirt-b { background: var(--g-dirt-b); }
+.p-cell.mine-pink { background: #ed44b5; }
+.p-cell.mine-blue { background: #4885ed; }
+
+.p-mine-dot {
+  width: 44%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.p-flag {
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 13px solid #f23607;
+  position: relative;
+  transform: translate(2px, -3px);
+}
+.p-flag::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: -7px;
+  width: 3px;
+  height: 22px;
+  background: #f23607;
+  border-radius: 2px;
+}
+
+.num-1 { color: #1976d2; }
+.num-2 { color: #388e3c; }
+.num-3 { color: #d32f2f; }
+
+/* Game & Watch Manhole preview miniature */
+.gw-preview-shell {
+  width: 100%;
+  aspect-ratio: 5 / 4.2;
+  max-height: 360px;
+  background: linear-gradient(145deg, #ebe3d0 0%, #cfc3a3 55%, #b8aa86 100%);
+  border: 4px solid #591c11;
+  border-radius: clamp(12px, 1.6vw, 18px);
+  padding: clamp(6px, 1.1vw, 12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.gw-preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.gw-logo-mini {
+  background: #f3f1ea;
+  border: 1.5px solid #2b2623;
+  color: #1a1816;
+  font-size: clamp(0.48rem, 1vw, 0.68rem);
+  font-weight: 900;
+  padding: 2px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+}
+
+.gw-title-mini {
+  color: #241914;
+  font-size: clamp(0.65rem, 1.3vw, 0.92rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.gw-preview-bezel {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #9cb2a1;
+  border: 3px solid #682115;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.32);
+}
+
+#menu-manhole-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.gw-preview-dots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+}
+
+.gw-dot {
+  width: clamp(12px, 2vw, 20px);
+  height: clamp(12px, 2vw, 20px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ee3f78, #b01549);
+  border: 2px solid #591c11;
+}
+
+.gw-mode-pill {
+  font-size: clamp(0.52rem, 1vw, 0.72rem);
+  font-weight: 800;
+  color: #4d2218;
+  letter-spacing: 0.08em;
+}
+
+.card-meta {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: clamp(0.62rem, 1.2vw, 0.78rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.badge-google {
+  background: rgba(170, 215, 81, 0.22);
+  color: #d7f598;
+  border: 1px solid rgba(170, 215, 81, 0.45);
+}
+
+.badge-nintendo {
+  background: rgba(235, 223, 192, 0.2);
+  color: #f4e6c1;
+  border: 1px solid rgba(235, 223, 192, 0.42);
+}
+
+.card-meta h2 {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.8vw, 1.95rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.card-desc {
+  margin: 0;
+  font-size: clamp(0.72rem, 1.4vw, 0.96rem);
+  line-height: 1.32;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.card-footer-row {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.card-stat {
+  font-size: clamp(0.7rem, 1.3vw, 0.9rem);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.card-play-cta {
+  padding: clamp(6px, 1vw, 10px) clamp(12px, 1.8vw, 18px);
+  border-radius: 999px;
+  background: #aad751;
+  color: #1f3311;
+  font-weight: 900;
+  font-size: clamp(0.72rem, 1.3vw, 0.92rem);
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.cta-nintendo {
+  background: #f0e3c4;
+  color: #4d170d;
+}
+
+@media (max-width: 520px) {
+  .menu-topbar {
+    padding: 10px 12px 6px;
+  }
+  .menu-brand h1 {
+    font-size: 0.76rem;
+    letter-spacing: 0.03em;
+  }
+  .icon-pill-btn {
+    height: 36px;
+    padding: 0 9px;
+    font-size: 0.8rem;
+  }
+  .menu-split {
+    gap: 10px;
+    padding: 10px 10px 16px;
+    align-items: center;
+  }
+  .game-card {
+    height: 100%;
+    max-height: 440px;
+    padding: 12px 10px;
+  }
+  .card-badge {
+    font-size: 0.56rem;
+    padding: 3px 7px;
+    white-space: nowrap;
+  }
+  .visual-minesweeper {
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  .gw-preview-shell {
+    aspect-ratio: 4 / 3.4;
+    max-height: 220px;
+  }
+  .gw-preview-top {
+    justify-content: center;
+  }
+  .gw-logo-mini {
+    display: none;
+  }
+  .card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-footer-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .card-play-cta {
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   MINESWEEPER — Google Theme + Classic Windows Theme
+   ========================================================================== */
+
+#screen-minesweeper {
+  background: #3d6324;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.classic-only {
+  display: none !important;
+}
+
+.classic-titlebar {
+  display: none;
+}
+
+.ms-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--g-header);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 5;
+}
+
+.ms-header-left,
+.ms-header-right,
+.ms-counters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.1s ease;
+}
+
+.ms-btn:active {
+  transform: scale(0.93);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ms-select {
+  height: 38px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 7px;
+  background: #fff;
+  color: #202124;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.ms-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  min-width: 58px;
+}
+
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Board stage */
+.ms-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #578a34;
+  position: relative;
+}
+
+.ms-board-wrap {
+  position: relative;
+  display: inline-block;
+  margin: auto;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  transition: transform 0.08s ease;
+}
+
+.ms-board-wrap.shake {
+  animation: boardShake 0.35s ease;
+}
+
+@keyframes boardShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 3px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(3px, 2px); }
+}
+
+.ms-board {
+  display: grid;
+  position: relative;
+  background: var(--g-grass-a);
+  touch-action: pan-x pan-y;
+}
+
+.ms-fx-canvas {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Individual Minesweeper Tile (Google Default) */
+.ms-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cell-size, 32px);
+  height: var(--cell-size, 32px);
+  font-size: calc(var(--cell-size, 32px) * 0.62);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ms-cell.hidden-tile.even { background: var(--g-grass-a); }
+.ms-cell.hidden-tile.odd  { background: var(--g-grass-b); }
+
+@media (hover: hover) {
+  .ms-cell.hidden-tile:hover {
+    background: var(--g-grass-hover);
+  }
+}
+
+.ms-cell.hidden-tile.pressing {
+  background: var(--g-grass-hover);
+}
+
+.ms-cell.revealed.even { background: var(--g-dirt-a); }
+.ms-cell.revealed.odd  { background: var(--g-dirt-b); }
+
+/* Google Minesweeper iconic crisp green border between revealed dirt & unrevealed grass */
+.theme-google .ms-cell.revealed.edge-top::before,
+.theme-google .ms-cell.revealed.edge-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--g-edge);
+  pointer-events: none;
+  z-index: 2;
+}
+.theme-google .ms-cell.revealed.edge-top::before { top: 0; }
+.theme-google .ms-cell.revealed.edge-bottom::after { bottom: 0; }
+
+.theme-google .ms-cell.revealed.edge-left {
+  box-shadow: inset 2.5px 0 0 var(--g-edge);
+}
+.theme-google .ms-cell.revealed.edge-right {
+  box-shadow: inset -2.5px 0 0 var(--g-edge);
+}
+.theme-google .ms-cell.revealed.edge-left.edge-right {
+  box-shadow: inset 2.5px 0 0 var(--g-edge), inset -2.5px 0 0 var(--g-edge);
+}
+
+/* Google Number Colors */
+.theme-google .ms-cell.n1 { color: #1976d2; }
+.theme-google .ms-cell.n2 { color: #388e3c; }
+.theme-google .ms-cell.n3 { color: #d32f2f; }
+.theme-google .ms-cell.n4 { color: #7b1fa2; }
+.theme-google .ms-cell.n5 { color: #ff8f00; }
+.theme-google .ms-cell.n6 { color: #0097a7; }
+.theme-google .ms-cell.n7 { color: #424242; }
+.theme-google .ms-cell.n8 { color: #9e9e9e; }
+
+/* Flag SVG inside cell */
+.cell-flag {
+  width: 68%;
+  height: 68%;
+  pointer-events: none;
+  animation: flagDrop 0.16s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes flagDrop {
+  0%   { transform: translateY(-7px) scale(1.25); opacity: 0.4; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Google Colored Mine tile */
+.ms-cell.mine-revealed .google-mine-circle {
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  animation: minePop 0.22s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes minePop {
+  0%   { transform: scale(0.2); }
+  100% { transform: scale(1); }
+}
+
+.ms-cell.wrong-flag::after {
+  content: "✕";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d32f2f;
+  font-size: calc(var(--cell-size, 32px) * 0.82);
+  font-weight: 900;
+  text-shadow: 0 0 3px #fff;
+  pointer-events: none;
+}
+
+.ms-cell.win-flower {
+  animation: flowerBloom 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes flowerBloom {
+  0% { transform: scale(0.1) rotate(-35deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Long-press feedback ring */
+.ms-cell.long-pressing::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 2.5px solid #f23607;
+  animation: pressRing 0.28s linear forwards;
+  pointer-events: none;
+  z-index: 6;
+}
+
+@keyframes pressRing {
+  0% { transform: scale(0.3); opacity: 0.95; }
+  100% { transform: scale(1.1); opacity: 0.2; }
+}
+
+/* Bottom control bar (Dig / Flag + Zoom) */
+.ms-bottom-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--g-header-dark);
+  z-index: 5;
+}
+
+.ms-mode-switch {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.26);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 4px;
+  flex: 1 1 auto;
+  max-width: 280px;
+}
+
+.mode-btn {
+  flex: 1 1 50%;
+  height: 44px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.mode-btn.active {
+  background: #aad751;
+  color: #1f3311;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.mode-btn:active {
+  transform: scale(0.96);
+}
+
+.ms-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zoom-btn {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.zoom-fit-btn {
+  font-size: 0.85rem;
+}
+
+.zoom-btn:active {
+  transform: scale(0.94);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ==========================================================================
+   CLASSIC WINDOWS 95 / XP MINESWEEPER THEME (WITH CRISP GRID)
+   ========================================================================== */
+
+#screen-minesweeper.theme-classic {
+  background: #3a6ea5;
+  background-image: linear-gradient(180deg, #2b7de9 0%, #6cb2f7 48%, #77b93c 64%, #4f8c26 100%);
+}
+
+#screen-minesweeper.theme-classic .google-only {
+  display: none !important;
+}
+
+#screen-minesweeper.theme-classic .classic-only {
+  display: flex !important;
+}
+
+#screen-minesweeper.theme-classic .classic-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  background: linear-gradient(180deg, #0a63f0 0%, #0054e3 45%, #0046c7 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.45);
+  border-bottom: 1px solid #003399;
+}
+
+.classic-titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.classic-close-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #e76f51, #c62828);
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#screen-minesweeper.theme-classic .ms-header {
+  background: #ece9d8;
+  color: #111;
+  border-bottom: 2px solid #aca899;
+  box-shadow: none;
+  padding: 6px 10px;
+}
+
+#screen-minesweeper.theme-classic .ms-btn {
+  background: #d4d0c8;
+  color: #111;
+  border-radius: 2px;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #808080;
+  border-bottom: 2px solid #808080;
+  height: 34px;
+  min-width: 34px;
+}
+
+#screen-minesweeper.theme-classic .ms-btn:active {
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: none;
+}
+
+#screen-minesweeper.theme-classic .ms-select {
+  height: 34px;
+  border-radius: 2px;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+}
+
+/* Classic LED & Smiley Bar */
+.classic-hud {
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  background: var(--c-bg);
+  border-top: 3px solid var(--c-light);
+  border-left: 3px solid var(--c-light);
+  border-right: 3px solid var(--c-dark);
+  border-bottom: 3px solid var(--c-dark);
+}
+
+.led-display {
+  background: #000;
+  color: #ff1e1e;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  padding: 5px 8px 4px;
+  min-width: 68px;
+  text-align: right;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  text-shadow: 0 0 6px rgba(255, 0, 0, 0.55);
+}
+
+.classic-smiley-btn {
+  width: 44px;
+  height: 44px;
+  background: var(--c-bg);
+  border-top: 3px solid var(--c-light);
+  border-left: 3px solid var(--c-light);
+  border-right: 3px solid var(--c-dark);
+  border-bottom: 3px solid var(--c-dark);
+  font-size: 1.55rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.classic-smiley-btn:active {
+  border-top: 3px solid var(--c-dark);
+  border-left: 3px solid var(--c-dark);
+  border-right: 3px solid var(--c-light);
+  border-bottom: 3px solid var(--c-light);
+}
+
+#screen-minesweeper.theme-classic .ms-stage {
+  background: transparent;
+}
+
+#screen-minesweeper.theme-classic .ms-board-wrap {
+  background: var(--c-bg);
+  padding: 7px;
+  border-radius: 0;
+  border-top: 3px solid var(--c-light);
+  border-left: 3px solid var(--c-light);
+  border-right: 3px solid var(--c-dark);
+  border-bottom: 3px solid var(--c-dark);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+#screen-minesweeper.theme-classic .ms-board {
+  background: var(--c-dark);
+  border-top: 3px solid var(--c-dark);
+  border-left: 3px solid var(--c-dark);
+  border-right: 3px solid var(--c-light);
+  border-bottom: 3px solid var(--c-light);
+}
+
+/* Classic Beveled Raised Unrevealed Tiles & Crisp 1px Grid Revealed Tiles */
+#screen-minesweeper.theme-classic .ms-cell {
+  font-family: "Arial Black", "Segoe UI", Tahoma, sans-serif;
+  font-weight: 900;
+}
+
+#screen-minesweeper.theme-classic .ms-cell.hidden-tile {
+  background: var(--c-bg);
+  border-top: 3px solid var(--c-light);
+  border-left: 3px solid var(--c-light);
+  border-right: 3px solid var(--c-dark);
+  border-bottom: 3px solid var(--c-dark);
+}
+
+#screen-minesweeper.theme-classic .ms-cell.hidden-tile.pressing {
+  border: 1px solid var(--c-dark);
+  background: var(--c-bg);
+}
+
+#screen-minesweeper.theme-classic .ms-cell.revealed {
+  background: var(--c-bg);
+  border-right: 1px solid var(--c-dark);
+  border-bottom: 1px solid var(--c-dark);
+}
+
+#screen-minesweeper.theme-classic .ms-cell.n1 { color: #0000ff; }
+#screen-minesweeper.theme-classic .ms-cell.n2 { color: #008000; }
+#screen-minesweeper.theme-classic .ms-cell.n3 { color: #ff0000; }
+#screen-minesweeper.theme-classic .ms-cell.n4 { color: #000080; }
+#screen-minesweeper.theme-classic .ms-cell.n5 { color: #800000; }
+#screen-minesweeper.theme-classic .ms-cell.n6 { color: #008080; }
+#screen-minesweeper.theme-classic .ms-cell.n7 { color: #000000; }
+#screen-minesweeper.theme-classic .ms-cell.n8 { color: #707070; }
+
+#screen-minesweeper.theme-classic .ms-cell.mine-triggered {
+  background: #ff0000 !important;
+}
+
+#screen-minesweeper.theme-classic .ms-bottom-bar {
+  background: var(--c-bg);
+  border-top: 3px solid var(--c-light);
+}
+
+#screen-minesweeper.theme-classic .ms-mode-switch {
+  background: #a5a5a5;
+  border-radius: 4px;
+}
+
+#screen-minesweeper.theme-classic .mode-btn {
+  color: #111;
+  border-radius: 3px;
+}
+
+#screen-minesweeper.theme-classic .mode-btn.active {
+  background: #0054e3;
+  color: #fff;
+}
+
+#screen-minesweeper.theme-classic .zoom-btn {
+  background: #d4d0c8;
+  color: #111;
+  border-radius: 3px;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #808080;
+  border-bottom: 2px solid #808080;
+}
+
+/* ==========================================================================
+   MODALS
+   ========================================================================== */
+
+.ms-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.ms-modal-card {
+  width: 100%;
+  max-width: 340px;
+  background: #fff;
+  color: #202124;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  animation: modalPop 0.2s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+@keyframes modalPop {
+  0% { transform: scale(0.86); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.ms-modal-banner {
+  background: linear-gradient(135deg, #4a752c, #6ca53f);
+  color: #fff;
+  text-align: center;
+  padding: 22px 16px 18px;
+}
+
+.ms-modal-banner.lost {
+  background: linear-gradient(135deg, #4f5d75, #2d3142);
+}
+
+.install-banner {
+  background: linear-gradient(135deg, #2c5f2d, #682115);
+}
+
+.ms-modal-emoji {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.ms-modal-banner h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.ms-modal-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 18px 18px 10px;
+}
+
+.modal-stat-box {
+  background: #f1f3f4;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-stat-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #5f6368;
+  text-transform: uppercase;
+}
+
+.modal-stat-val {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #202124;
+}
+
+.ms-modal-actions {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px 18px;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 46px;
+  border: none;
+  border-radius: 11px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal-btn.primary {
+  background: #4a752c;
+  color: #fff;
+}
+
+.modal-btn.secondary {
+  background: #e8eaed;
+  color: #202124;
+}
+
+.install-steps {
+  margin: 0;
+  padding: 18px 22px 6px 38px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+.install-steps li {
+  margin-bottom: 8px;
+}
+
+.ios-share-glyph {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #e8f0fe;
+  color: #1967d2;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   NINTENDO GAME & WATCH: MANHOLE — Giant Screen + Normal Easy-to-Press Buttons
+   ========================================================================== */
+
+#screen-manhole {
+  background: linear-gradient(160deg, var(--gw-gold-1) 0%, var(--gw-gold-2) 55%, var(--gw-gold-3) 100%);
+  color: #2b1812;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  border: 4px solid var(--gw-maroon);
+}
+
+.mh-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0.06));
+  border-bottom: 2px solid rgba(104, 33, 21, 0.25);
+}
+
+.mh-top-left,
+.mh-mode-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mh-logo-lockup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mh-gw-badge {
+  background: #f5f2e9;
+  border: 2px solid #2b221e;
+  color: #1e1815;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 3px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.mh-gw-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #2c140e;
+}
+
+.mh-util-btn,
+.mh-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid var(--gw-maroon);
+  background: #f6f2e8;
+  color: #3c140c;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--gw-maroon-dark);
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+
+.mh-mode-btn.active {
+  background: var(--gw-maroon);
+  color: #fff6df;
+}
+
+.mh-util-btn:active,
+.mh-mode-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Main Console Area: Landscape / iPad puts BIG LCD in center + big normal buttons left & right */
+.mh-console-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(118px, 16vw, 185px) 1fr clamp(118px, 16vw, 185px);
+  gap: clamp(10px, 1.8vw, 20px);
+  padding: clamp(8px, 1.5vw, 16px);
+  align-items: stretch;
+}
+
+.mh-screen-frame {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4px, 0.8vw, 10px);
+  background: linear-gradient(180deg, #ede6d4 0%, #c6b998 100%);
+  border-radius: 18px;
+  border: 3px solid rgba(104, 33, 21, 0.32);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.7), 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.mh-lcd-bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--gw-lcd-bg);
+  border: 6px solid var(--gw-maroon);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 4px 16px rgba(0, 0, 0, 0.32),
+    0 2px 0 rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#mh-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.mh-start-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 30, 24, 0.38);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.mh-overlay-pill {
+  background: rgba(244, 238, 222, 0.96);
+  border: 3px solid var(--gw-maroon);
+  border-radius: 16px;
+  padding: 16px 20px;
+  text-align: center;
+  max-width: 340px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.mh-overlay-pill p {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2b1812;
+  line-height: 1.35;
+}
+
+.mh-overlay-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.mh-start-cta {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 2px solid var(--gw-maroon-dark);
+  background: var(--gw-btn-red);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--gw-maroon-dark);
+}
+
+.mh-start-cta.alt {
+  background: var(--gw-maroon);
+}
+
+.mh-start-cta:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Normal, Big, Easy-to-Press Manhole Buttons */
+.mh-btn-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 2.2vh, 22px);
+  min-height: 0;
+}
+
+.mh-pad-btn {
+  flex: 1 1 0;
+  max-height: 185px;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 10px;
+  border-radius: 20px;
+  border: 3px solid var(--gw-maroon-dark);
+  background: linear-gradient(180deg, #e02b68 0%, #c11951 55%, #9d1140 100%);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow:
+    0 6px 0 var(--gw-maroon-dark),
+    0 10px 18px rgba(0, 0, 0, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.08s ease;
+  touch-action: manipulation;
+}
+
+.mh-pad-btn .pad-arrow {
+  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+  line-height: 1;
+}
+
+.mh-pad-btn .pad-text {
+  font-size: clamp(0.75rem, 1.3vw, 0.95rem);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.mh-pad-btn.active-pos {
+  background: linear-gradient(180deg, #ff4785 0%, #db215f 55%, #b3144a 100%);
+  box-shadow:
+    0 6px 0 var(--gw-maroon-dark),
+    0 0 0 4px rgba(255, 240, 175, 0.85),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.mh-pad-btn:active,
+.mh-pad-btn.pressed {
+  transform: translateY(5px);
+  box-shadow:
+    0 1px 0 var(--gw-maroon-dark),
+    0 0 0 4px rgba(255, 240, 175, 0.95);
+}
+
+/* Portrait layout (iPhone portrait & iPad portrait):
+   LCD fills ~68% of the page on top, 4 big easy-to-press buttons in a 2x2 grid below! */
+@media (orientation: portrait) {
+  .mh-console-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "screen screen"
+      "left   right";
+    gap: 10px;
+    padding: 8px 10px 12px;
+  }
+
+  .mh-screen-frame {
+    grid-area: screen;
+  }
+
+  .mh-col-left {
+    grid-area: left;
+  }
+
+  .mh-col-right {
+    grid-area: right;
+  }
+
+  .mh-btn-col {
+    gap: 10px;
+  }
+
+  .mh-pad-btn {
+    flex-direction: row;
+    min-height: 68px;
+    max-height: 84px;
+    border-radius: 16px;
+    padding: 10px 12px;
+  }
+
+  .mh-pad-btn .pad-arrow {
+    font-size: 1.55rem;
+  }
+
+  .mh-pad-btn .pad-text {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .ms-header {
+    flex-wrap: wrap;
+    padding: 6px 10px;
+    row-gap: 6px;
+  }
+  .ms-counters.google-only {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 28px;
+    padding-top: 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .ms-btn {
+    height: 36px;
+    min-width: 36px;
+    padding: 0 9px;
+    font-size: 0.82rem;
+  }
+  .ms-select {
+    height: 36px;
+    font-size: 0.86rem;
+    padding: 0 24px 0 10px;
+  }
+  .mh-logo-lockup .mh-gw-badge {
+    display: none;
+  }
+  .mh-mode-btn {
+    padding: 0 9px;
+    font-size: 0.76rem;
+    height: 34px;
+  }
+  .mh-util-btn {
+    padding: 0 9px;
+    height: 34px;
+  }
+  .ms-stat {
+    font-size: 1.05rem;
+    min-width: 52px;
+  }
+}
