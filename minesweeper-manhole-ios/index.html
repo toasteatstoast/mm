@@ -7,44 +7,41 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Mine & Manhole">
-  <meta name="theme-color" content="#4a752c" id="meta-theme-color">
+  <meta name="theme-color" content="#181A1D" id="meta-theme-color">
   <title>Minesweeper &amp; Manhole</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
   <div id="app">
 
     <!-- ==================== STARTING MENU ==================== -->
     <section id="screen-menu" class="screen active" aria-label="Starting Menu">
-      <header class="menu-topbar">
-        <div class="menu-brand">
-          <span class="menu-brand-dot"></span>
-          <h1>MINESWEEPER &amp; MANHOLE</h1>
+      <header class="deck-topbar">
+        <div class="deck-bar-left">
+          <h1 class="deck-wordmark">MINESWEEPER / MANHOLE</h1>
         </div>
-        <div class="menu-actions">
-          <button id="btn-install-help" class="icon-pill-btn" type="button" aria-label="Add to Home Screen guide" title="Add to iPhone / iPad Home Screen">
-            <span class="btn-emoji" aria-hidden="true">📲</span>
-            <span class="btn-label">iOS App</span>
-          </button>
-          <button id="btn-menu-sound" class="icon-pill-btn sound-toggle-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
-            <span class="sound-icon" aria-hidden="true">🔊</span>
+
+        <div class="seg-toggle" role="tablist" aria-label="Game Switcher">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINESWEEPER</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
+        </div>
+
+        <div class="deck-bar-right">
+          <button id="btn-install-help" class="hw-btn" type="button" aria-label="Add to Home Screen guide">IOS</button>
+          <button id="btn-menu-sound" class="hw-btn sound-toggle-btn" type="button" aria-label="Toggle Sound">
+            <span class="sound-icon">SFX</span>
           </button>
         </div>
       </header>
 
-      <!-- Split Starting Menu: Minesweeper on the LEFT, Manhole on the RIGHT -->
+      <!-- Dual Hardware Deck: Minesweeper LEFT | Manhole RIGHT -->
       <main class="menu-split">
-        <!-- LEFT CARD: MINESWEEPER -->
+        <!-- LEFT BAY: MINESWEEPER -->
         <button id="card-minesweeper" class="game-card card-minesweeper" type="button" aria-label="Play Minesweeper">
-          <div class="card-visual visual-minesweeper" aria-hidden="true">
-            <div class="ms-preview-bar">
-              <span class="ms-pill">Easy ▾</span>
-              <span>🚩 10</span>
-              <span>⏱ 000</span>
-            </div>
+          <div class="card-well visual-minesweeper" aria-hidden="true">
             <div class="ms-preview-grid">
               <div class="p-cell grass-a"></div>
               <div class="p-cell grass-b"><span class="p-flag"></span></div>
@@ -72,44 +69,25 @@
             </div>
           </div>
           <div class="card-meta">
-            <div class="card-badge badge-google">Google &amp; Classic Themes</div>
-            <h2>MINESWEEPER</h2>
-            <p class="card-desc">Authentic Google sounds, particle blasts &amp; Windows Classic grid theme.</p>
-            <div class="card-footer-row">
-              <span class="card-stat" id="menu-ms-best">Best: --</span>
-              <span class="card-play-cta">PLAY ▶</span>
+            <div class="card-title-row">
+              <h2>MINESWEEPER</h2>
+              <span class="card-stat mono" id="menu-ms-best">BEST --</span>
             </div>
+            <span class="card-play-cta">PLAY</span>
           </div>
         </button>
 
-        <!-- RIGHT CARD: MANHOLE (CLASSIC NINTENDO GAME & WATCH) -->
+        <!-- RIGHT BAY: MANHOLE (CLASSIC NINTENDO GAME & WATCH) -->
         <button id="card-manhole" class="game-card card-manhole" type="button" aria-label="Play Game and Watch Manhole">
-          <div class="card-visual visual-manhole" aria-hidden="true">
-            <div class="gw-preview-shell">
-              <div class="gw-preview-top">
-                <span class="gw-logo-mini">GAME &amp; WATCH</span>
-                <span class="gw-title-mini">MANHOLE</span>
-              </div>
-              <div class="gw-preview-bezel">
-                <canvas id="menu-manhole-preview" width="320" height="210"></canvas>
-              </div>
-              <div class="gw-preview-dots">
-                <span class="gw-dot"></span>
-                <span class="gw-dot"></span>
-                <span class="gw-mode-pill">1981 GOLD</span>
-                <span class="gw-dot"></span>
-                <span class="gw-dot"></span>
-              </div>
-            </div>
+          <div class="card-well visual-manhole" aria-hidden="true">
+            <canvas id="menu-manhole-preview" width="320" height="210"></canvas>
           </div>
           <div class="card-meta">
-            <div class="card-badge badge-nintendo">Nintendo LCD • 1981</div>
-            <h2>MANHOLE</h2>
-            <p class="card-desc">Classic Game &amp; Watch LCD graphics with full-size screen &amp; easy buttons.</p>
-            <div class="card-footer-row">
-              <span class="card-stat" id="menu-mh-best">High: 0</span>
-              <span class="card-play-cta cta-nintendo">PLAY ▶</span>
+            <div class="card-title-row">
+              <h2>MANHOLE</h2>
+              <span class="card-stat mono" id="menu-mh-best">HI 000</span>
             </div>
+            <span class="card-play-cta">PLAY</span>
           </div>
         </button>
       </main>
@@ -117,65 +95,65 @@
 
     <!-- ==================== MINESWEEPER SCREEN ==================== -->
     <section id="screen-minesweeper" class="screen theme-google" aria-label="Minesweeper Game">
-      <!-- Classic Windows XP Title Bar (visible only in Classic Theme) -->
-      <div class="classic-titlebar" aria-hidden="true">
-        <div class="classic-titlebar-left">
-          <span class="classic-app-icon">💣</span>
-          <span>Minesweeper</span>
-        </div>
-        <button class="classic-close-btn" id="btn-ms-classic-home" type="button" title="Back to Menu">✕</button>
-      </div>
+      <!-- Hidden compatibility hook for Classic close button -->
+      <button class="sr-only-hook" id="btn-ms-classic-home" type="button" tabindex="-1" aria-hidden="true">Menu</button>
 
-      <!-- Minesweeper Header / HUD -->
-      <header class="ms-header">
-        <div class="ms-header-left">
-          <button id="btn-ms-home" class="ms-btn ms-home-btn" type="button" aria-label="Back to Menu" title="Home Menu">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-          </button>
-          <select id="ms-difficulty" class="ms-select" aria-label="Difficulty">
-            <option value="easy">Easy</option>
-            <option value="medium" selected>Medium</option>
-            <option value="hard">Hard</option>
-          </select>
+      <!-- Row 1: Unified Top Deck Bar (Identical across both games) -->
+      <header class="deck-topbar">
+        <div class="deck-bar-left">
+          <button id="btn-ms-home" class="hw-btn" type="button" aria-label="Back to Menu">MENU</button>
         </div>
 
-        <!-- Google Theme Counters -->
-        <div class="ms-counters google-only">
-          <div class="ms-stat" title="Flags Remaining">
-            <span class="stat-icon flag-svg" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#f23607" d="M5 3h2v16h2v2H3v-2h2V3zm2 1l13 5-13 5V4z"/></svg>
-            </span>
-            <span id="ms-flags-left">40</span>
-          </div>
-          <div class="ms-stat" title="Elapsed Time">
-            <span class="stat-icon clock-svg" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="21" height="21"><circle cx="12" cy="13" r="8" fill="#f4c20d" stroke="#d49b00" stroke-width="1.5"/><rect x="10" y="2" width="4" height="2.2" rx="1" fill="#d49b00"/><path stroke="#7a5300" stroke-width="2" stroke-linecap="round" d="M12 13V8.5M12 13l3 2"/></svg>
-            </span>
-            <span id="ms-timer">000</span>
-          </div>
+        <div class="seg-toggle" role="tablist" aria-label="Game Switcher">
+          <button class="seg-btn active" data-nav-target="minesweeper" type="button" role="tab" aria-selected="true">MINESWEEPER</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
         </div>
 
-        <div class="ms-header-right">
-          <button id="btn-ms-theme" class="ms-btn ms-theme-btn" type="button" title="Switch Theme">
-            <span id="ms-theme-label">Classic</span>
-          </button>
-          <button id="btn-ms-restart" class="ms-btn" type="button" aria-label="Restart Game" title="New Game">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-          </button>
-          <button id="btn-ms-sound" class="ms-btn sound-toggle-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
-            <span class="sound-icon" aria-hidden="true">🔊</span>
+        <div class="deck-bar-right">
+          <button id="btn-ms-sound" class="hw-btn sound-toggle-btn" type="button" aria-label="Toggle Sound">
+            <span class="sound-icon">SFX</span>
           </button>
         </div>
       </header>
 
-      <!-- Classic Windows Theme Status Bar (LEDs + Smiley) -->
-      <div class="classic-hud classic-only">
-        <div class="led-display" id="ms-led-flags" aria-label="Mines remaining">040</div>
-        <button id="ms-smiley-btn" class="classic-smiley-btn" type="button" aria-label="Restart Game">🙂</button>
-        <div class="led-display" id="ms-led-timer" aria-label="Elapsed seconds">000</div>
+      <!-- Row 2: Unified Game HUD Bar (Identical height & 3-zone alignment as Manhole) -->
+      <div class="game-hud ms-hud">
+        <div class="hud-left">
+          <select id="ms-difficulty" class="hw-select" aria-label="Difficulty">
+            <option value="easy">EASY</option>
+            <option value="medium" selected>MEDIUM</option>
+            <option value="hard">HARD</option>
+          </select>
+          <button id="btn-ms-theme" class="hw-btn" type="button" title="Switch Theme">
+            <span id="ms-theme-label">CLASSIC</span>
+          </button>
+        </div>
+
+        <!-- Google Theme Monospace Counters -->
+        <div class="hud-center ms-counters google-only">
+          <div class="readout-box" title="Mines Remaining">
+            <span class="readout-lbl">MINES</span>
+            <span id="ms-flags-left" class="readout-val mono">40</span>
+          </div>
+          <div class="readout-box" title="Elapsed Time">
+            <span class="readout-lbl">TIME</span>
+            <span id="ms-timer" class="readout-val mono">000</span>
+          </div>
+        </div>
+
+        <!-- Classic Theme LED Counters + Smiley Reset -->
+        <div class="hud-center classic-hud classic-only">
+          <div class="led-display mono" id="ms-led-flags" aria-label="Mines remaining">040</div>
+          <button id="ms-smiley-btn" class="classic-smiley-btn" type="button" aria-label="Restart Game">🙂</button>
+          <div class="led-display mono" id="ms-led-timer" aria-label="Elapsed seconds">000</div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-ms-restart" class="hw-btn accent-outline" type="button" aria-label="Restart Game">RESET</button>
+        </div>
       </div>
 
-      <!-- Minesweeper Board Viewport -->
+      <!-- Recessed Board Well -->
       <div class="ms-stage" id="ms-stage">
         <div class="ms-board-wrap" id="ms-board-wrap">
           <div id="ms-board" class="ms-board" role="grid" aria-label="Minesweeper Board"></div>
@@ -183,20 +161,16 @@
         </div>
       </div>
 
-      <!-- Mobile / iPad Ergonomic Bottom Controls -->
+      <!-- Tactile Bottom Control Strip -->
       <footer class="ms-bottom-bar">
-        <div class="ms-mode-switch" role="group" aria-label="Touch Action Mode">
-          <button id="btn-mode-dig" class="mode-btn active" type="button">
-            <span aria-hidden="true">⛏️</span> Dig
-          </button>
-          <button id="btn-mode-flag" class="mode-btn" type="button">
-            <span aria-hidden="true">🚩</span> Flag
-          </button>
+        <div class="seg-toggle ms-mode-switch" role="group" aria-label="Touch Action Mode">
+          <button id="btn-mode-dig" class="seg-btn active" type="button">DIG</button>
+          <button id="btn-mode-flag" class="seg-btn" type="button">FLAG</button>
         </div>
         <div class="ms-zoom-controls">
-          <button id="btn-zoom-out" class="zoom-btn" type="button" aria-label="Zoom out">−</button>
-          <button id="btn-zoom-fit" class="zoom-btn zoom-fit-btn" type="button" aria-label="Fit board">Fit</button>
-          <button id="btn-zoom-in" class="zoom-btn" type="button" aria-label="Zoom in">+</button>
+          <button id="btn-zoom-out" class="hw-btn zoom-btn" type="button" aria-label="Zoom out">−</button>
+          <button id="btn-zoom-fit" class="hw-btn zoom-btn zoom-fit-btn" type="button" aria-label="Fit board">FIT</button>
+          <button id="btn-zoom-in" class="hw-btn zoom-btn" type="button" aria-label="Zoom in">+</button>
         </div>
       </footer>
 
@@ -204,22 +178,22 @@
       <div id="ms-modal" class="ms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ms-modal-title">
         <div class="ms-modal-card">
           <div id="ms-modal-banner" class="ms-modal-banner">
-            <div id="ms-modal-emoji" class="ms-modal-emoji">🏆</div>
-            <h3 id="ms-modal-title">You Win!</h3>
+            <div id="ms-modal-emoji" class="ms-modal-emoji" aria-hidden="true"></div>
+            <h3 id="ms-modal-title">CLEARED</h3>
           </div>
           <div class="ms-modal-stats">
             <div class="modal-stat-box">
-              <span class="modal-stat-label">Time</span>
-              <span id="ms-modal-time" class="modal-stat-val">0s</span>
+              <span class="modal-stat-label">TIME</span>
+              <span id="ms-modal-time" class="modal-stat-val mono">0s</span>
             </div>
             <div class="modal-stat-box">
-              <span class="modal-stat-label">Best</span>
-              <span id="ms-modal-best" class="modal-stat-val">--</span>
+              <span class="modal-stat-label">BEST</span>
+              <span id="ms-modal-best" class="modal-stat-val mono">--</span>
             </div>
           </div>
           <div class="ms-modal-actions">
-            <button id="btn-ms-modal-view" class="modal-btn secondary" type="button">View Board</button>
-            <button id="btn-ms-modal-again" class="modal-btn primary" type="button">Play Again</button>
+            <button id="btn-ms-modal-view" class="hw-btn modal-btn" type="button">BOARD</button>
+            <button id="btn-ms-modal-again" class="hw-btn primary modal-btn" type="button">PLAY AGAIN</button>
           </div>
         </div>
       </div>
@@ -227,32 +201,53 @@
 
     <!-- ==================== MANHOLE (GAME & WATCH) SCREEN ==================== -->
     <section id="screen-manhole" class="screen" aria-label="Game and Watch Manhole">
-      <!-- Compact Console Top Strip (leaves maximum room for the LCD screen!) -->
-      <header class="mh-topbar">
-        <div class="mh-top-left">
-          <button id="btn-mh-home" class="mh-util-btn" type="button" aria-label="Back to Menu" title="Home Menu">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-            <span>Menu</span>
-          </button>
-          <div class="mh-logo-lockup">
-            <span class="mh-gw-badge">GAME &amp; WATCH</span>
-            <span class="mh-gw-title">MANHOLE</span>
-          </div>
+      <!-- Row 1: Unified Top Deck Bar (Identical across both games) -->
+      <header class="deck-topbar">
+        <div class="deck-bar-left">
+          <button id="btn-mh-home" class="hw-btn" type="button" aria-label="Back to Menu">MENU</button>
         </div>
 
-        <div class="mh-mode-strip" role="group" aria-label="Game Mode">
-          <button id="btn-mh-gamea" class="mh-mode-btn active" type="button">GAME A</button>
-          <button id="btn-mh-gameb" class="mh-mode-btn" type="button">GAME B</button>
-          <button id="btn-mh-time" class="mh-mode-btn" type="button">TIME</button>
-          <button id="btn-mh-sound" class="mh-util-btn sound-toggle-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
-            <span class="sound-icon" aria-hidden="true">🔊</span>
+        <div class="seg-toggle" role="tablist" aria-label="Game Switcher">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINESWEEPER</button>
+          <button class="seg-btn active" data-nav-target="manhole" type="button" role="tab" aria-selected="true">MANHOLE</button>
+        </div>
+
+        <div class="deck-bar-right">
+          <button id="btn-mh-sound" class="hw-btn sound-toggle-btn" type="button" aria-label="Toggle Sound">
+            <span class="sound-icon">SFX</span>
           </button>
         </div>
       </header>
 
-      <!-- Responsive Console Body: Giant LCD Screen + Normal Easy-to-Press Buttons -->
+      <!-- Row 2: Unified Game HUD Bar (Identical height & 3-zone alignment as Minesweeper) -->
+      <div class="game-hud mh-hud">
+        <div class="hud-left">
+          <div class="seg-toggle mh-mode-strip" role="group" aria-label="Game Mode">
+            <button id="btn-mh-gamea" class="seg-btn active" type="button">GAME A</button>
+            <button id="btn-mh-gameb" class="seg-btn" type="button">GAME B</button>
+            <button id="btn-mh-time" class="seg-btn" type="button">TIME</button>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="readout-box">
+            <span class="readout-lbl">UNIT</span>
+            <span class="readout-val mono">MH-06</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-lbl">HIGH</span>
+            <span id="mh-hud-best" class="readout-val mono">000</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-mh-reset" class="hw-btn accent-outline" type="button" aria-label="Reset Manhole">RESET</button>
+        </div>
+      </div>
+
+      <!-- Console Body: Giant Recessed LCD Screen + Matte Mechanical Corner Keys -->
       <div class="mh-console-layout">
-        <!-- Left Buttons (visible on sides in landscape/iPad, or grouped cleanly below in portrait) -->
+        <!-- Left Keys -->
         <div class="mh-btn-col mh-col-left">
           <button class="mh-pad-btn" data-pos="0" id="btn-mh-0" type="button" aria-label="Upper Left Manhole">
             <span class="pad-arrow" aria-hidden="true">↖</span>
@@ -264,23 +259,23 @@
           </button>
         </div>
 
-        <!-- Giant Classic Nintendo LCD Screen -->
+        <!-- Giant Recessed Classic Nintendo LCD Screen Well -->
         <div class="mh-screen-frame">
           <div class="mh-lcd-bezel">
             <canvas id="mh-canvas" aria-label="Manhole LCD Screen"></canvas>
             <div id="mh-start-overlay" class="mh-start-overlay">
               <div class="mh-overlay-pill">
-                <p id="mh-overlay-msg">Tap <strong>GAME A</strong> or <strong>GAME B</strong> (or press any button) to start!</p>
+                <p id="mh-overlay-msg">SELECT GAME A OR GAME B TO START</p>
                 <div class="mh-overlay-btns">
-                  <button id="btn-mh-start-a" class="mh-start-cta" type="button">Start Game A</button>
-                  <button id="btn-mh-start-b" class="mh-start-cta alt" type="button">Start Game B</button>
+                  <button id="btn-mh-start-a" class="hw-btn primary mh-start-cta" type="button">GAME A</button>
+                  <button id="btn-mh-start-b" class="hw-btn mh-start-cta" type="button">GAME B</button>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Buttons -->
+        <!-- Right Keys -->
         <div class="mh-btn-col mh-col-right">
           <button class="mh-pad-btn" data-pos="1" id="btn-mh-1" type="button" aria-label="Upper Right Manhole">
             <span class="pad-arrow" aria-hidden="true">↗</span>
@@ -294,21 +289,19 @@
       </div>
     </section>
 
-    <!-- ==================== iOS ADD TO HOME SCREEN GUIDE MODAL ==================== -->
+    <!-- ==================== iOS ADD TO HOME SCREEN MODAL ==================== -->
     <div id="install-modal" class="ms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
       <div class="ms-modal-card install-card">
         <div class="ms-modal-banner install-banner">
-          <div class="ms-modal-emoji">📱</div>
-          <h3 id="install-modal-title">Add to iPhone / iPad</h3>
+          <h3 id="install-modal-title">ADD TO HOME SCREEN</h3>
         </div>
         <ol class="install-steps">
-          <li>Open this page in <strong>Safari</strong> on your iPhone or iPad.</li>
-          <li>Tap the <strong>Share</strong> button <span class="ios-share-glyph">⎋</span> (bottom bar on iPhone, top-right on iPad).</li>
-          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-          <li>Tap <strong>Add</strong> — it opens full-screen like a native iOS app with offline support!</li>
+          <li>Open in <strong>Safari</strong> on iPhone or iPad.</li>
+          <li>Tap <strong>Share</strong>, then tap <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong> to launch full-screen offline.</li>
         </ol>
         <div class="ms-modal-actions">
-          <button id="btn-install-close" class="modal-btn primary" type="button">Got it!</button>
+          <button id="btn-install-close" class="hw-btn primary modal-btn" type="button">CLOSE</button>
         </div>
       </div>
     </div>
